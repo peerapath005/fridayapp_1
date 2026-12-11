@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "164980808231",
+    "project_id": "nrtech-7cb21",
+    "storage_bucket": "nrtech-7cb21.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:164980808231:android:b5b4933548e3c3bcc54c02",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWGW3nodphSifF0BWHIfQNocdhHW7TN1o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:164980808231:android:38b8bfa2d965b5ccc54c02",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWGW3nodphSifF0BWHIfQNocdhHW7TN1o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
