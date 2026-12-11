@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Shopping App',
+      title: 'NR fashion',
       theme: ThemeData(
         colorSchemeSeed: Colors.deepOrange,
         useMaterial3: true,
@@ -101,9 +101,10 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // ฟอร์มเดียวใช้ทั้งเพิ่มและแก้ไข
   Future<void> openProductForm([ProductDoc? doc]) async {
-    var name = doc?.data()['name']?.toString() ?? '';
-    var price = doc?.data()['price']?.toString() ?? '';
-    var type = doc?.data()['type']?.toString() ?? 'other';
+    final initialData = doc?.data() ?? const <String, dynamic>{};
+    var name = initialData['name']?.toString() ?? '';
+    var price = initialData['price']?.toString() ?? '';
+    var type = initialData['type']?.toString() ?? 'other';
     if (!productStyles.containsKey(type)) type = 'other';
 
     final data = await showDialog<Map<String, dynamic>>(
@@ -182,11 +183,12 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   Future<void> deleteProduct(ProductDoc doc) async {
+    final data = doc.data();
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('ลบสินค้า'),
-        content: Text('ต้องการลบ ${doc.data()['name']} ใช่ไหม'),
+        content: Text('ต้องการลบ ${data['name'] ?? ''} ใช่ไหม'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -216,7 +218,7 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Colors.deepOrange,
         foregroundColor: Colors.white,
         title: const Text(
-          'SHOPPING',
+          'NR FASHION',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             letterSpacing: 1.5,
